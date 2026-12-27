@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>企業防詐訓練平台</title>
-<meta name="claude:search" content="企業防詐訓練平台：員工演練假冒供應商變更帳號與假冒主管要求付款兩個情境，用聊天與郵件畫面做選擇、標記警訊；主管用儀表板看各部門安全處置率、受騙率、查證率、通報率，並派補訓。附六個一般民眾防詐情境。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
@@ -586,6 +585,22 @@ dialog::backdrop { background: rgb(10 16 22 / .5); }
   .task-list li { flex-wrap: wrap; }
   .task-list li > div { flex: 1 1 60%; }
 }
+/* 手機橫拿：左邊看訊息，右邊放選項與查證管道，避免對話區被擠到看不見 */
+@media (orientation: landscape) and (max-height: 520px) {
+  .play-body { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; grid-template-areas: "chat dock" "chat rail"; column-gap: 14px; }
+  .play-bar { flex-wrap: nowrap; padding-block: 4px; }
+  .chips { width: auto; order: 0; flex-wrap: nowrap; }
+  .chip { padding: 2px 8px; font-size: var(--t-xs); }
+  .dock { min-height: 0; overflow-y: auto; padding-block: 8px; border-top: 0; }
+  .options { max-height: none; overflow: visible; }
+  .opt { min-height: 44px; padding: 8px 14px; }
+  .rail { padding-block: 6px; gap: 6px; border-top: 1px solid var(--line); }
+  .rail-title, .rail-hint, .rail-ai, .tool-btn small { display: none; }
+  .tools { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .tool-btn { min-height: 40px; padding: 4px 6px; justify-content: center; font-size: var(--t-sm); }
+  .tool-btn .ico { width: 18px; height: 18px; }
+  .bubble { max-width: 94%; }
+}
 </style>
 
 </head>
@@ -849,7 +864,7 @@ dialog::backdrop { background: rgb(10 16 22 / .5); }
  * 留空則預設使用內建劇本，玩家可自行在「AI 設定」輸入個人 API 金鑰測試。 */
 (function (FG) {
   'use strict';
-  FG.version = '1.0.2-ent';
+  FG.version = '1.0.3-ent';
   FG.config = {
     ai: {
       endpoint: '',        // 例如 'https://fraud-game-ai.<你的帳號>.workers.dev'
